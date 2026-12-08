@@ -14,7 +14,6 @@ src/ps5/impl.js
 src/ps5/relapse.js
 src/ps5/kexp-v0.8-24cf6e5.bin
 src/ps5/elfldr-ps5.elf
-src/ps5/pldmgr_v0.6.6.elf
 src/ps5/kstuff.elf
 
 NETWORK:
