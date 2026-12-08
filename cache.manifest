@@ -1,22 +1,22 @@
 CACHE MANIFEST
-#V1
+# v2 - synced with actual directory layout
+
+CACHE:
 index.html
 photo2.jpg
-src/kernel.js
-src/lapse.js
 src/main.js
 src/misc.js
-src/thread.js
 src/userland.js
-src/worker.js
+src/kernel.js
+src/lapse.js
+src/thread.js
 src/ps5/impl.js
 src/ps5/relapse.js
-src/ps5/kexp.bin
-src/ps5/elfldr.elf
+src/ps5/kexp-v0.8-24cf6e5.bin
+src/ps5/elfldr-ps5.elf
 src/ps5/pldmgr_v0.6.6.elf
 src/ps5/kstuff.elf
 src/ps5/shadowmountplus.elf
-src/ps5/web-file-mgr-v1.15b.elf
 
 NETWORK:
 *
