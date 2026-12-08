@@ -9,13 +9,13 @@
       body {
         height: 100%;
         margin: 0;
-        background-color: #0b0e14;
+        background: radial-gradient(circle at center, #0f172a 0%, #0b0e14 100%);
         color: #e2e8f0;
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         overflow: hidden;
       }
 
-      /* Background hero banner */
+      /* Centered layout */
       .hero-overlay {
         position: fixed;
         inset: 0;
@@ -23,8 +23,6 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        pointer-events: none; /* Allows clicking/scrolling through to the console */
-        z-index: 1;
         text-align: center;
         padding: 20px;
       }
@@ -34,7 +32,7 @@
         font-weight: 800;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-        margin: 0 0 20px 0;
+        margin: 0 0 22px 0;
         background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #a855f7 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -50,53 +48,105 @@
         border: 2px solid rgba(79, 172, 254, 0.5);
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
         object-fit: cover;
-        opacity: 0.9;
+        margin-bottom: 24px;
       }
 
-      /* Console log layer */
-      #console {
-        position: relative;
-        z-index: 2;
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        padding: 24px;
-        font-size: 13px;
-        line-height: 1.5;
-        overflow: auto;
-        box-sizing: border-box;
-        font-family: 'Lucida Console', 'Courier New', 'Menlo', monospace;
-        background: radial-gradient(circle at center, rgba(15, 23, 42, 0.72) 0%, rgba(11, 14, 20, 0.94) 100%);
+      /* Clean status pill */
+      .status-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.85);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
         color: #7dd3fc;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+        transition: all 0.3s ease;
       }
 
-      /* Custom scrollbar for a cleaner look */
-      #console::-webkit-scrollbar {
-        width: 8px;
+      .status-box.done {
+        border-color: rgba(74, 222, 128, 0.6);
+        color: #4ade80;
+        box-shadow: 0 4px 24px rgba(74, 222, 128, 0.25);
       }
-      #console::-webkit-scrollbar-track {
-        background: #0b0e14;
+
+      /* Animated spinner while jailbreaking */
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2.5px solid rgba(125, 211, 252, 0.3);
+        border-top-color: #38bdf8;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
       }
-      #console::-webkit-scrollbar-thumb {
-        background: #1e293b;
-        border-radius: 4px;
+
+      .status-box.done .spinner {
+        display: none;
       }
-      #console::-webkit-scrollbar-thumb:hover {
-        background: #38bdf8;
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Hide raw console output visually while keeping it functional for main.js */
+      #console {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+        overflow: hidden;
       }
     </style>
     <script src="src/main.js" defer></script>
   </head>
   <body>
-    <!-- Center title & image -->
     <div class="hero-overlay">
       <h1 class="hero-title">Haji Thabit</h1>
       <img src="photo2.jpg" alt="Haji Thabit" class="hero-image" />
+
+      <div id="status-box" class="status-box">
+        <div class="spinner"></div>
+        <span id="status-text">Jailbreaking...</span>
+      </div>
     </div>
 
-    <!-- Kept intact so src/main.js continues working normally -->
+    <!-- Hidden log target so src/main.js runs without errors -->
     <pre id="console"></pre>
+
+    <script>
+      const consoleEl = document.getElementById('console');
+      const statusBox = document.getElementById('status-box');
+      const statusText = document.getElementById('status-text');
+
+      // Watch hidden console text for completion keywords from main.js
+      const observer = new MutationObserver(() => {
+        const log = (consoleEl.textContent || '').toLowerCase();
+
+        if (
+          log.includes('already jailbroken') ||
+          log.includes('jailbroken') ||
+          log.includes('done') ||
+          log.includes('success') ||
+          log.includes('complete') ||
+          log.includes('payload loaded')
+        ) {
+          statusText.textContent = 'Already jailbroken';
+          statusBox.classList.add('done');
+        }
+      });
+
+      observer.observe(consoleEl, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+    </script>
   </body>
 </html>
-
